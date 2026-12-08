@@ -2,6 +2,8 @@
 
 A small inventory application built as a .NET practice project. It replaces an informal stock spreadsheet with a searchable item list, reorder indicators, recorded quantity adjustments, and a movement history.
 
+![screenshot](screenshot.png)
+
 ## Stack
 
 - C# and ASP.NET Core 10 minimal APIs
