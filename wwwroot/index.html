@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stockroom | Inventory</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">S</span><span>Stockroom</span></div><span class="top-note">INVENTORY
+      WORKSPACE</span>
+  </header>
+  <main class="shell">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">OPERATIONS / INVENTORY</p>
+        <h1>Inventory</h1>
+        <p class="subheading">Track parts, stock levels, and recent changes.</p>
+      </div><button class="button primary" id="add-button">＋ Add item</button>
+    </section>
+    <section class="metrics" aria-label="Inventory summary">
+      <article class="metric"><span class="metric-label">Tracked items</span><strong id="item-count">—</strong><span
+          class="metric-foot">Unique SKUs</span></article>
+      <article class="metric"><span class="metric-label">Units on hand</span><strong id="unit-count">—</strong><span
+          class="metric-foot">Across all items</span></article>
+      <article class="metric warning-metric"><span class="metric-label">Needs reorder</span><strong
+          id="low-count">—</strong><span class="metric-foot">At or below reorder level</span></article>
+    </section>
+    <section class="panel">
+      <div class="toolbar">
+        <div>
+          <h2>Items</h2>
+          <p>Search by name, SKU, or location.</p>
+        </div>
+        <div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search"
+              placeholder="Search inventory…" aria-label="Search inventory"></label><label class="check"><input
+              id="low-only" type="checkbox"> Low stock</label></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ITEM</th>
+              <th>SKU</th>
+              <th>LOCATION</th>
+              <th>ON HAND</th>
+              <th>REORDER AT</th>
+              <th>STATUS</th>
+              <th><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="products">
+            <tr>
+              <td colspan="7" class="empty">Loading inventory…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot"><span id="result-count">—</span><span>Changes are recorded in the item history.</span>
+      </div>
+    </section>
+    <p class="page-foot">Demo workspace · Data is stored in SQL Server</p>
+  </main>
+  <dialog id="product-dialog">
+    <form id="product-form" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">INVENTORY ITEM</p>
+          <h2 id="dialog-title">Add item</h2>
+        </div><button class="icon-button" type="button" data-close aria-label="Close">×</button>
+      </div>
+      <div class="form-grid"><label>Item name<input name="name" required maxlength="120"
+            placeholder="e.g. Hex bolt, M8"></label><label>SKU<input name="sku" required maxlength="40"
+            placeholder="e.g. HW-008"></label><label>Unit<input name="unit" required maxlength="20"
+            value="each"></label><label>Storage location<input name="location" maxlength="80"
+            placeholder="e.g. Aisle 2 · Bin 4"></label><label>Reorder level<input name="reorderLevel" type="number"
+            min="0" value="5" required></label><label id="quantity-field">Starting quantity<input name="quantityOnHand"
+            type="number" min="0" value="0" required></label><label class="full">Description <span
+            class="optional">(optional)</span><textarea name="description" maxlength="500" rows="3"></textarea></label>
+      </div>
+      <div class="form-error" id="form-error" role="alert"></div>
+      <div class="dialog-actions"><button class="button" type="button" data-close>Cancel</button><button
+          class="button primary" type="submit">Save item</button></div>
+    </form>
+  </dialog>
+  <dialog id="adjust-dialog">
+    <form id="adjust-form" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">STOCK MOVEMENT</p>
+          <h2>Adjust quantity</h2>
+        </div><button class="icon-button" type="button" data-close aria-label="Close">×</button>
+      </div>
+      <p id="adjust-item" class="adjust-item"></p>
+      <div class="form-grid"><label>Change <span class="optional">(use a negative number to remove stock)</span><input
+            name="change" type="number" required min="-100000" max="100000" placeholder="e.g. 12 or -3"></label><label
+          class="full">Reason<input name="reason" required maxlength="200"
+            placeholder="e.g. Received purchase order 1042"></label></div>
+      <div class="form-error" id="adjust-error" role="alert"></div>
+      <div class="dialog-actions"><button class="button" type="button" data-close>Cancel</button><button
+          class="button primary" type="submit">Record adjustment</button></div>
+    </form>
+  </dialog>
+  <dialog id="history-dialog">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">AUDIT TRAIL</p>
+        <h2 id="history-title">Stock history</h2>
+      </div><button class="icon-button" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div id="history-list" class="history-list"></div>
+    <div class="dialog-actions"><button class="button" type="button" data-close>Done</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+
+</html>
